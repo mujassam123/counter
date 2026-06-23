@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter Assignment</title>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .counter-container {
+            background: #ffffff;
+            padding: 30px 50px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        #counter-value {
+            font-size: 80px;
+            margin: 20px 0;
+            color: #2c3e50;
+            transition: color 0.3s ease;
+        }
+        .buttons-container {
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        #btn-decrement { background-color: #e74c3c; color: white; }
+        #btn-reset { background-color: #7f8c8d; color: white; }
+        #btn-increment { background-color: #2ecc71; color: white; }
+        .btn:hover { transform: translateY(-2px); opacity: 0.9; }
+        .btn:active { transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <div class="counter-container">
+        <h2>Counter</h2>
+        <h1 id="counter-value">0</h1>
+        
+        <div class="buttons-container">
+            <button id="btn-decrement" class="btn">-</button>
+            <button id="btn-reset" class="btn">Reset</button>
+            <button id="btn-increment" class="btn">+</button>
+        </div>
+    </div>
+
+    <script>
+        const counterValue = document.getElementById('counter-value');
+        const btnDecrement = document.getElementById('btn-decrement');
+        const btnReset = document.getElementById('btn-reset');
+        const btnIncrement = document.getElementById('btn-increment');
+
+        let count = 0;
+
+        function updateColor() {
+            if (count > 0) {
+                counterValue.style.color = '#2ecc71';
+            } else if (count < 0) {
+                counterValue.style.color = '#e74c3c';
+            } else {
+                counterValue.style.color = '#2c3e50';
+            }
+        }
+
+        btnIncrement.addEventListener('click', () => {
+            count++;
+            counterValue.textContent = count;
+            updateColor();
+        });
+
+        btnDecrement.addEventListener('click', () => {
+            count--;
+            counterValue.textContent = count;
+            updateColor();
+        });
+
+        btnReset.addEventListener('click', () => {
+            count = 0;
+            counterValue.textContent = count;
+            updateColor();
+        });
+    </script>
+</body>
+</html>
